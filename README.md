@@ -53,7 +53,6 @@ The About section uses the portrait provided for this project at
   selecting a node reveals its project connections where known.
 - Education and project milestones are shown without inventing employment
   dates or roles.
-- The VS Code mark is a local SVG asset at `public/images/tech/vscode.svg`.
 - Education, project experience, community, interests, and summary sections
   use information already present in the portfolio; unconfirmed employment
   and personal hobbies are not invented.

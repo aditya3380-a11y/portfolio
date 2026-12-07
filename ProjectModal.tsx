@@ -166,11 +166,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             >
               VIEW ON GITHUB ↗
             </PillButton>
-          ) : (
-            <span className="text-xs font-semibold text-[#79737e]">
-              Repository link available upon request
-            </span>
-          )}
+          ) : null}
           <PillButton variant="ghost" onClick={onClose}>
             CLOSE
           </PillButton>
