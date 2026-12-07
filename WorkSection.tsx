@@ -176,6 +176,7 @@ export function WorkSection({
 }: WorkSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const dragStart = useRef<number | null>(null);
+  const lastWheelTime = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const project = SITE.projects[activeIndex] ?? SITE.projects[0];
 
@@ -218,8 +219,25 @@ export function WorkSection({
     const distance = event.clientX - dragStart.current;
     dragStart.current = null;
     const threshold = isTouch ? 28 : 44;
-    if (distance > threshold) selectProject(activeIndex - 1);
-    if (distance < -threshold) selectProject(activeIndex + 1);
+    if (distance > threshold) {
+      selectProject(activeIndex - 1);
+    }
+    if (distance < -threshold) {
+      selectProject(activeIndex + 1);
+    }
+  };
+
+  const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    const delta =
+      Math.abs(event.deltaX) > Math.abs(event.deltaY)
+        ? event.deltaX
+        : event.deltaY;
+    if (Math.abs(delta) < 24) return;
+
+    const now = performance.now();
+    if (now - lastWheelTime.current < 420) return;
+    lastWheelTime.current = now;
+    selectProject(activeIndex + (delta > 0 ? 1 : -1));
   };
 
   return (
@@ -262,6 +280,7 @@ export function WorkSection({
             }}
             onPointerDown={handlePointerDown}
             onPointerUp={handlePointerUp}
+            onWheel={handleWheel}
             onPointerCancel={() => {
               dragStart.current = null;
             }}
@@ -273,38 +292,33 @@ export function WorkSection({
                 if (offset > Math.floor(length / 2)) offset -= length;
                 if (offset < -Math.floor(length / 2)) offset += length;
                 const isActive = offset === 0;
-                const x = offset * (isTouch ? 50 : 63);
-                const z = isActive ? 26 : -108;
-                const rotation = offset * -34;
+                const x = offset * (isTouch ? 108 : 112);
+                const z = isActive ? 28 : -142;
+                const rotation = offset * -42;
 
                 return (
                   <article
                     key={item.id}
                     className="project-carousel-card"
                     data-active={isActive}
-                    role={isActive ? "group" : "button"}
-                    aria-label={isActive ? undefined : `Show ${item.title}`}
-                    tabIndex={isActive ? -1 : 0}
+                    role="group"
+                    aria-label={`Project ${index + 1} of ${length}: ${item.title}`}
                     aria-roledescription="slide"
                     aria-current={isActive ? "true" : undefined}
-                    onClick={() => {
-                      if (!isActive) selectProject(index);
-                    }}
-                    onKeyDown={(event) => {
-                      if (
-                        !isActive &&
-                        (event.key === "Enter" || event.key === " ")
-                      ) {
-                        event.preventDefault();
-                        selectProject(index);
-                      }
-                    }}
                     style={{
                       transform: `translate3d(calc(-50% + ${x}%), -50%, ${z}px) rotateY(${rotation}deg) scale(${isActive ? 1 : 0.78})`,
                       zIndex: isActive ? 3 : 2,
                       opacity: isActive ? 1 : 0.46,
                     }}
                   >
+                    {!isActive && (
+                      <button
+                        type="button"
+                        className="project-carousel-card-select"
+                        aria-label={`Show ${item.title}`}
+                        onClick={() => selectProject(index)}
+                      />
+                    )}
                     <div className="project-carousel-card-top">
                       <span>{item.index} / 0{SITE.projects.length}</span>
                       <span>{item.subtitle}</span>
@@ -361,7 +375,9 @@ export function WorkSection({
               </button>
             </div>
             <p className="project-carousel-instruction">
-              {isTouch ? "SWIPE OR TAP TO EXPLORE" : "DRAG OR USE ARROW KEYS"}
+              {isTouch
+                ? "SWIPE, SCROLL OR TAP TO EXPLORE"
+                : "DRAG, SCROLL OR USE ARROW KEYS"}
             </p>
           </div>
 

@@ -60,6 +60,8 @@ The About section uses the portrait provided for this project at
   data. The project gallery reuses the illustrative previews from the work
   section, and the explore, credentials, and FAQ sections use verified profile
   information.
+- Credly profile and Google Cloud badge images supplied by Aditya are stored
+  locally under `public/images/badges/` and shown in the credentials gallery.
 - Contact and footer show the visitor's local clock, a clearly labeled
   browser-local visit count, and a QR code for the current portfolio URL. The
   count is not shared or presented as a site-wide statistic.

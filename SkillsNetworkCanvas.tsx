@@ -65,19 +65,19 @@ function NetworkScene({
       const groupCount = groupCounts.get(node.category) ?? 1;
       const lane = groupIndex - (groupCount - 1) / 2;
       const center: [number, number, number] = [
-        Math.cos(angle) * 3.25,
-        Math.sin(angle * 1.7) * 0.7,
-        Math.sin(angle) * 1.65,
+        Math.cos(angle) * 4.35,
+        Math.sin(angle) * 2.25,
+        Math.sin(angle * 2) * 0.38,
       ];
       const tangent: [number, number, number] = [
         -Math.sin(angle),
-        0.2 * Math.cos(angle),
-        Math.cos(angle) * 0.62,
+        Math.cos(angle),
+        0,
       ];
       const position: [number, number, number] = [
-        center[0] + tangent[0] * lane * 0.52,
-        center[1] + tangent[1] * lane * 0.52,
-        center[2] + tangent[2] * lane * 0.52,
+        center[0] + tangent[0] * lane * 0.62,
+        center[1] + tangent[1] * lane * 0.62,
+        center[2] + tangent[2] * lane * 0.62,
       ];
 
       nodesByKey.set(node.key, {
@@ -114,12 +114,6 @@ function NetworkScene({
       <pointLight position={[0, 1, 4]} intensity={18} distance={13} color="#4aa3ff" />
       <pointLight position={[-4, -2, -1]} intensity={9} distance={11} color="#3187e0" />
 
-      <gridHelper
-        args={[13, 30, "#34404d", "#293039"]}
-        position={[0, -2.3, -0.5]}
-        rotation={[0.08, 0, 0]}
-      />
-
       <group ref={graphRef}>
         {edges.map((edge) => {
           const from = positionedByKey.get(edge.from);
@@ -127,9 +121,7 @@ function NetworkScene({
           if (!from || !to) return null;
 
           const related =
-            activeNodeKey === null ||
-            relatedNodeKeys.has(from.key) ||
-            relatedNodeKeys.has(to.key);
+            relatedNodeKeys.has(from.key) || relatedNodeKeys.has(to.key);
           const filtered =
             selectedCategory !== null &&
             from.category !== selectedCategory &&
@@ -141,22 +133,19 @@ function NetworkScene({
               points={[from.position, to.position]}
               color={related ? "#4a96df" : "#64717f"}
               transparent
-              opacity={filtered ? 0.025 : related ? 0.52 : 0.11}
+              opacity={
+                filtered
+                  ? 0.015
+                  : activeNodeKey === null
+                    ? 0.2
+                    : related
+                      ? 0.62
+                      : 0.06
+              }
               lineWidth={related ? 1.15 : 0.7}
             />
           );
         })}
-
-        <mesh position={[0, 0, -0.3]}>
-          <icosahedronGeometry args={[0.2, 1]} />
-          <meshStandardMaterial
-            color="#4aa3ff"
-            emissive="#287ec4"
-            emissiveIntensity={0.8}
-            metalness={0.6}
-            roughness={0.26}
-          />
-        </mesh>
 
         {positionedNodes.map((node) => {
           const active = activeNodeKey === node.key;
@@ -195,9 +184,10 @@ function NetworkScene({
               </mesh>
               <Html
                 center
-                position={[0.16, 0.12, 0]}
+                position={[0.2, 0.1, 0]}
                 transform
-                distanceFactor={10}
+                distanceFactor={8}
+                sprite
                 style={{ pointerEvents: "none" }}
               >
                 <span
@@ -230,7 +220,8 @@ function NetworkScene({
                   node.categoryPosition[2],
                 ]}
                 transform
-                distanceFactor={9}
+                distanceFactor={7}
+                sprite
                 style={{ pointerEvents: "none" }}
               >
                 <span
@@ -266,7 +257,7 @@ export default function SkillsNetworkCanvas(props: SkillsNetworkCanvasProps) {
     <Canvas
       aria-label="Interactive three-dimensional skills network"
       dpr={[1, 1.3]}
-      camera={{ position: [0, 0, 10.2], fov: 43 }}
+    camera={{ position: [0, 0, 10.8], fov: 40 }}
       frameloop={props.inView && !props.reducedMotion ? "always" : "demand"}
       gl={{ alpha: false, antialias: true, powerPreference: "low-power" }}
       onCreated={({ gl }) => gl.setClearColor("#12151a", 1)}

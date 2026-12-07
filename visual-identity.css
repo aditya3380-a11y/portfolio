@@ -3139,13 +3139,13 @@ footer {
 
 .work-showcase-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .project-carousel-stage {
+  width: min(100%, 76rem);
   min-width: 0;
+  margin: 0 auto;
   perspective: 1300px;
   touch-action: pan-y;
   outline: none;
@@ -3182,7 +3182,17 @@ footer {
     transform 650ms cubic-bezier(0.2, 0.78, 0.2, 1),
     opacity 450ms ease,
     border-color 300ms ease,
-    box-shadow 300ms ease;
+    box-shadow 300ms ease,
+    translate 320ms ease,
+    filter 320ms ease;
+  user-select: none;
+}
+
+.project-carousel-card:hover,
+.project-carousel-card:focus-visible,
+.project-carousel-card:focus-within {
+  translate: 0 -0.5rem;
+  filter: brightness(1.12);
 }
 
 .project-carousel-card[data-active="true"] {
@@ -3193,13 +3203,21 @@ footer {
     0 0 42px rgba(74, 163, 255, 0.08);
 }
 
-.project-carousel-card[role="button"] {
+.project-carousel-card-select {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
 }
 
-.project-carousel-card[role="button"]:focus-visible {
+.project-carousel-card-select:focus-visible {
   outline: 2px solid #80baff;
-  outline-offset: 5px;
+  outline-offset: -5px;
 }
 
 .project-carousel-card-top,
@@ -3367,8 +3385,10 @@ footer {
 }
 
 .project-showcase-details {
+  width: min(100%, 54rem);
   min-width: 0;
-  padding: clamp(0.3rem, 2vw, 1.3rem) 0;
+  margin: clamp(1.7rem, 4vw, 3rem) auto 0;
+  padding: 0;
 }
 
 .project-showcase-details > .page-kicker {
@@ -3563,21 +3583,21 @@ footer {
 .skills-3d-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.67rem;
-  font-weight: 650;
+  font-size: 0.61rem;
+  font-weight: 700;
   white-space: nowrap;
-  text-shadow: 0 1px 5px #0b0c11, 0 0 10px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 1px 4px #0b0c11, 0 0 8px rgba(0, 0, 0, 0.9);
 }
 
 .skills-3d-category {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.59rem;
+  font-size: 0.54rem;
   font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   white-space: nowrap;
-  text-shadow: 0 1px 5px #0b0c11, 0 0 10px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 1px 4px #0b0c11, 0 0 8px rgba(0, 0, 0, 0.9);
 }
 
 .skills-network-loading {
@@ -3970,7 +3990,7 @@ footer {
 .credentials-inner {
   display: grid;
   width: min(100%, 76rem);
-  grid-template-columns: minmax(9rem, 0.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(1.5rem, 5vw, 4rem);
   align-items: center;
   margin: 0 auto;
@@ -3980,23 +4000,63 @@ footer {
   background: linear-gradient(120deg, rgba(255,255,255,0.025), rgba(74,163,255,0.04));
 }
 
-.credentials-count {
-  display: grid;
-  justify-items: center;
-  gap: 0.35rem;
-  padding: 0.8rem;
-  border-right: 1px solid rgba(183, 212, 243, 0.13);
+.credentials-profile {
+  min-width: 0;
+  margin: 0;
+  padding: 0.65rem;
+  border: 1px solid rgba(183, 212, 243, 0.15);
+  border-radius: 0.9rem;
+  background: rgba(5, 7, 11, 0.38);
+}
+
+.credentials-profile > a {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.55rem;
+  background: #f8f7f5;
+}
+
+.credentials-profile img {
+  display: block;
+  width: 100%;
+  max-height: 23rem;
+  object-fit: contain;
+}
+
+.credentials-profile figcaption {
+  padding: 0.55rem 0.2rem 0.1rem;
+  color: #8e9cab;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.credentials-copy .credentials-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 0 0 0.45rem;
 }
 
 .credentials-count strong {
   color: #eaf3ff;
-  font-size: clamp(3rem, 7vw, 5.4rem);
+  font-size: clamp(2.6rem, 5vw, 4.1rem);
   font-weight: 760;
   letter-spacing: -0.09em;
   line-height: 0.9;
 }
 
-.credentials-count span,
+.credentials-count span {
+  color: #8e9cab;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
 .credentials-meta {
   color: #8e9cab;
   font-family: var(--font-mono);
@@ -4020,8 +4080,136 @@ footer {
   line-height: 1.65;
 }
 
-.credentials-meta {
+.credentials-copy > .credentials-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0;
   color: #80baff;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+}
+
+.credential-gallery {
+  width: min(100%, 76rem);
+  margin: clamp(2.5rem, 6vw, 4.5rem) auto 0;
+}
+
+.credential-gallery-heading {
+  max-width: 52rem;
+  margin-bottom: 1.4rem;
+}
+
+.credential-gallery-heading h2 {
+  margin: 0.45rem 0 0;
+  color: #f0f3f8;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 720;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+
+.credential-gallery-heading p {
+  max-width: 42rem;
+  margin: 0.65rem 0 0;
+  color: #aab4c1 !important;
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.credential-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.credential-badge-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(183, 212, 243, 0.14);
+  border-radius: 0.85rem;
+  background: linear-gradient(145deg, #171a20, #101217);
+}
+
+.credential-badge-image-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #f8f7f5;
+}
+
+.credential-badge-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 220ms ease;
+}
+
+.credential-badge-image-link:hover .credential-badge-image,
+.credential-badge-image-link:focus-visible .credential-badge-image {
+  transform: scale(1.025);
+}
+
+.credential-badge-image-link > span {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  left: 0.55rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.4rem;
+  background: rgba(10, 14, 20, 0.86);
+  color: #eaf3ff;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  text-align: center;
+  transition: opacity 180ms ease;
+}
+
+.credential-badge-image-link:hover > span,
+.credential-badge-image-link:focus-visible > span {
+  opacity: 1;
+}
+
+.credential-badge-caption {
+  padding: 0.85rem 0.9rem 0.95rem;
+}
+
+.credential-badge-caption > .page-kicker {
+  color: #80baff;
+  font-family: var(--font-mono);
+  font-size: 0.51rem;
+}
+
+.credential-badge-caption h3 {
+  min-height: 3.2em;
+  margin: 0.35rem 0 0;
+  color: #edf2f8;
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.credential-badge-caption p,
+.credential-badge-caption time {
+  display: block;
+  margin: 0.45rem 0 0;
+  color: #9aa8b8 !important;
+  font-size: 0.61rem;
+  line-height: 1.5;
+}
+
+.credential-badge-caption time {
+  color: #80baff !important;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
 }
 
 .project-gallery-section {
@@ -4522,6 +4710,10 @@ footer {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .credential-badge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .faq-inner {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -4537,7 +4729,7 @@ footer {
 
   .project-showcase-details {
     max-width: 44rem;
-    margin: 0 auto;
+    margin: clamp(1.7rem, 4vw, 3rem) auto 0;
   }
 
   .career-layout {
@@ -4556,15 +4748,41 @@ footer {
   }
 }
 
+@media (hover: none) {
+  .credential-badge-image-link > span {
+    opacity: 1;
+  }
+}
+
 @media (max-width: 560px) {
   .credentials-inner {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .credentials-count {
-    justify-items: start;
-    border-right: 0;
-    border-bottom: 1px solid rgba(183, 212, 243, 0.13);
+  .credentials-profile {
+    width: min(100%, 28rem);
+    justify-self: center;
+  }
+
+  .credentials-profile img {
+    max-height: 20rem;
+  }
+
+  .credential-badge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .credential-badge-caption {
+    padding: 0.65rem 0.6rem 0.75rem;
+  }
+
+  .credential-badge-caption h3 {
+    font-size: 0.72rem;
+  }
+
+  .credential-badge-caption p {
+    font-size: 0.55rem;
   }
 
   .explore-route {
@@ -4645,6 +4863,13 @@ footer {
   .career-path-list li > button,
   .skills-network-node,
   .skills-network-node-dot {
+    animation: none;
     transition: none;
+  }
+
+  .project-carousel-card:hover,
+  .project-carousel-card:focus-within {
+    translate: none;
+    filter: none;
   }
 }
