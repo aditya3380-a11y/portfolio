@@ -1,0 +1,74 @@
+# Aditya Pandey — Portfolio
+
+A portfolio for **Aditya Pandey**, a first-year B.Tech CSE (Data Science) student at GTBIT, GGSIPU. A nocturnal ink-and-blue palette frames the interactive 3D project carousel, connected skills graph, and motion that respects reduced-motion preferences.
+
+## Architecture
+
+The Vite entry point (`main.tsx`), React app (`App.tsx`), components, hooks,
+content (`site.ts`), and styles (`index.css`, `tokens.css`, and
+`visual-identity.css`) are kept in the
+project root. This matches the current flat workspace layout.
+
+The interface uses local system-font stacks and does not fetch typography or
+visual assets from an external portfolio template.
+
+## Dependencies & Justification
+
+| Package | Purpose |
+|---|---|
+| `react`, `react-dom` | Component UI runtime |
+| `three`, `@react-three/fiber`, `@react-three/drei` | Optional WebGL scene experiments retained in the source tree |
+| `simple-icons` | Locally bundled official brand marks for the interactive technology universe |
+| `gsap` | Entrance timeline and ScrollTrigger scroll-driven choreography |
+| `lenis` | Smooth inertial wheel scrolling synced with GSAP ScrollTrigger |
+| `tailwindcss`, `@tailwindcss/vite` | Utility styling and design tokens |
+| `typescript`, `vite`, `@vitejs/plugin-react` | Strict static typing and fast production bundling with manual chunk splitting |
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Typecheck & Production Build
+
+```bash
+npm run typecheck
+npm run build
+npm run preview
+```
+
+## Updating the Profile Portrait
+
+The About section uses the portrait provided for this project at
+`public/images/aditya-pandey.jpg`. Replace that file to update the profile photo.
+
+## Interactive Portfolio Sections
+
+- The project showcase is a drag/swipe and keyboard-operable 3D carousel.
+  Its project previews are illustrative, interactive UI studies rather than
+  screenshots of the deployed apps.
+- The skills graph uses the technology and focus areas recorded in `site.ts`;
+  selecting a node reveals its project connections where known.
+- Education and project milestones are shown without inventing employment
+  dates or roles.
+- The VS Code mark is a local SVG asset at `public/images/tech/vscode.svg`.
+- Education, project experience, community, interests, and summary sections
+  use information already present in the portfolio; unconfirmed employment
+  and personal hobbies are not invented.
+- Contact and footer show the visitor's local clock, a clearly labeled
+  browser-local visit count, and a QR code for the current portfolio URL. The
+  count is not shared or presented as a site-wide statistic.
+
+
+## Deployment
+
+### Vercel
+1. Push this repository to GitHub.
+2. Import the project in Vercel (Framework Preset: **Vite**).
+3. Build command: `npm run build`, Output directory: `dist`.
+
+### Netlify
+1. Connect the repository in Netlify.
+2. Build command: `npm run build`, Publish directory: `dist`.
