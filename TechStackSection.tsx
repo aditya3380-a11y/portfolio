@@ -87,7 +87,7 @@ export function TechStackSection({
               data-tech-group
               className="card-3d glass-card rounded-[24px] p-6 transition-colors duration-300 hover:border-[#dfb4a5]"
             >
-              <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#d95732]">
+              <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ff8a3d]">
                 {group.category}
               </h3>
               <div className="mt-4 flex flex-wrap gap-2.5">

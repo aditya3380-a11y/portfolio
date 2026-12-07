@@ -17,7 +17,7 @@ function ChromeKnot() {
     <mesh ref={meshRef} scale={1.15}>
       <icosahedronGeometry args={[1, 1]} />
       <meshStandardMaterial
-        color="#9dcaf0"
+        color="#b7f36a"
         metalness={0.92}
         roughness={0.14}
         wireframe
@@ -53,7 +53,7 @@ export function AboutOrbCanvas({ enabled, maxDpr }: AboutOrbCanvasProps) {
       className="relative flex h-64 w-64 items-center justify-center sm:h-72 sm:w-72"
     >
       <div
-        className="pointer-events-none absolute inset-4 rounded-full border border-[#2878c6]/20"
+        className="pointer-events-none absolute inset-4 rounded-full border border-[#b7f36a]/20"
       />
       {enabled ? (
         <Canvas
@@ -65,11 +65,11 @@ export function AboutOrbCanvas({ enabled, maxDpr }: AboutOrbCanvasProps) {
         >
           <ambientLight intensity={0.6} />
           <directionalLight position={[2, 3, 4]} intensity={1.8} color="#ffffff" />
-          <pointLight position={[-2, -1, 2]} intensity={3} color="#2878c6" />
+          <pointLight position={[-2, -1, 2]} intensity={3} color="#b7f36a" />
           <ChromeKnot />
         </Canvas>
       ) : (
-        <div className="animate-css-float relative h-40 w-40 rounded-full border-4 border-[#f36a3d] bg-[#eaf4fb] shadow-[8px_8px_0_#2878c6]" />
+        <div className="animate-css-float relative h-40 w-40 rounded-full border-4 border-[#ff8a3d] bg-[#f4f4ed] shadow-[8px_8px_0_#b7f36a]" />
       )}
     </div>
   );

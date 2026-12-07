@@ -9,6 +9,9 @@ interface ExperienceSectionProps {
 export function ExperienceSection({
   onOpenProject,
 }: ExperienceSectionProps) {
+  const linkedInProfile = SITE.contact.socials.find(
+    (social) => social.label === "LinkedIn"
+  );
   const milestones = [
     {
       id: "education",
@@ -18,7 +21,57 @@ export function ExperienceSection({
       description:
         "First-year student building foundations in computer science and data science.",
       details: ["Computer Science", "Data Science"],
-      color: "#3194ed",
+      color: "#b7f36a",
+      projectId: null,
+    },
+    {
+      id: "hacksprint-unstop",
+      kind: "EVENT PARTICIPANT",
+      title: "HackSprint × Unstop",
+      organization: "HackSprint · Unstop",
+      description: "Participated in the HackSprint event with Unstop.",
+      details: ["Hackathon participation"],
+      color: "#ff8a3d",
+      projectId: null,
+    },
+    {
+      id: "google-cloud-community",
+      kind: "LEARNING PROGRAM",
+      title: "Google Cloud Learn with Communities",
+      organization: "Google Cloud · Unstop",
+      description: "Completed ten Google Cloud skill badges through the program.",
+      details: ["10 Google Cloud skill badges", "Cloud and AI learning"],
+      color: "#f4f4ed",
+      projectId: null,
+    },
+    {
+      id: "aws-bootcamp",
+      kind: "BOOTCAMP PARTICIPANT",
+      title: "AWS Bootcamp",
+      organization: "Amazon Web Services",
+      description: "Participated in an AWS Bootcamp.",
+      details: ["Bootcamp participation"],
+      color: "#ffb46f",
+      projectId: null,
+    },
+    {
+      id: "gdg-app-development",
+      kind: "COMMUNITY MEMBER",
+      title: "App Development",
+      organization: "GDG on Campus",
+      description: "Member of the GDG on Campus App Development community.",
+      details: ["Student community membership"],
+      color: "#b7f36a",
+      projectId: null,
+    },
+    {
+      id: "gdg-ai-ml",
+      kind: "COMMUNITY MEMBER",
+      title: "AI/ML",
+      organization: "GDG on Campus",
+      description: "Member of the GDG on Campus AI/ML community.",
+      details: ["Student community membership"],
+      color: "#f4f4ed",
       projectId: null,
     },
     ...SITE.projects.map((project, index) => ({
@@ -28,7 +81,7 @@ export function ExperienceSection({
       organization: project.subtitle,
       description: project.description,
       details: project.features.slice(0, 4),
-      color: ["#26bd83", "#e17b27", "#d83a91"][index] ?? "#3194ed",
+      color: project.accentColor,
       projectId: project.id,
     })),
   ];
@@ -43,16 +96,31 @@ export function ExperienceSection({
     >
       <div className="career-inner">
         <header className="career-heading">
-          <p className="page-kicker">EDUCATION &amp; PROJECT WORK</p>
-          <h2 id="experience-heading">SELECT * FROM career.</h2>
+          <div className="career-heading-links">
+            <p className="page-kicker">EDUCATION, PROJECTS &amp; COMMUNITY</p>
+            {linkedInProfile && (
+              <a
+                className="career-linkedin"
+                href={linkedInProfile.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LINKEDIN PROFILE <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+          <h2 id="experience-heading">Experience &amp; learning.</h2>
           <p>
-            A path through study and projects. No unverified employment history
-            or dates added.
+            A path through study, projects, community and learning. Dates are
+            omitted where they were not supplied.
           </p>
         </header>
 
         <div className="career-layout">
-          <ol className="career-path-list" aria-label="Education and project milestones">
+          <ol
+            className="career-path-list"
+            aria-label="Education, community and project milestones"
+          >
             {milestones.map((milestone, index) => {
               const isActive = activeId === milestone.id;
               return (
@@ -67,6 +135,8 @@ export function ExperienceSection({
                   <button
                     type="button"
                     aria-current={isActive ? "step" : undefined}
+                    onPointerEnter={() => setActiveId(milestone.id)}
+                    onFocus={() => setActiveId(milestone.id)}
                     onClick={() => setActiveId(milestone.id)}
                   >
                     <span>{milestone.kind}</span>
@@ -80,6 +150,7 @@ export function ExperienceSection({
 
           {active && (
             <article
+              key={active.id}
               className="career-receipt"
               aria-live="polite"
               style={{ "--milestone-color": active.color } as React.CSSProperties}
@@ -114,9 +185,9 @@ export function ExperienceSection({
 
 const COMMUNITY_ITEMS = [
   {
-    label: "CAMPUS DEVELOPER COMMUNITY",
+    label: "APP DEVELOPMENT MEMBER",
     title: "GDG on Campus",
-    description: "Selected for campus developer-community involvement.",
+    description: "Member of the App Development community.",
   },
   {
     label: "HACKATHON TEAM",

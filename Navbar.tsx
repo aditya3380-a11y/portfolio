@@ -70,8 +70,8 @@ export function Navbar({
                   className={cn(
                     "nav-link-underline whitespace-nowrap rounded-full px-2 py-2 text-[0.66rem] font-bold tracking-wide transition-colors duration-200 xl:px-2.5 xl:text-xs",
                     isActive
-                      ? "bg-[#eaf4fb] text-[#1c609d]"
-                      : "text-[#716a76] hover:bg-[#fff3ec] hover:text-[#d85530]"
+                      ? "bg-[#eaf4fb] text-[#b7f36a]"
+                      : "text-[#716a76] hover:bg-[#fff3ec] hover:text-[#ff8a3d]"
                   )}
                 >
                   {item.label}
@@ -106,7 +106,7 @@ export function Navbar({
           <span>MENU</span>
           <span aria-hidden="true" className="flex flex-col gap-1">
             <span className="block h-[1.5px] w-4 bg-[#322b38]" />
-            <span className="block h-[1.5px] w-3 bg-[#f36a3d]" />
+            <span className="block h-[1.5px] w-3 bg-[#ff8a3d]" />
           </span>
         </button>
       </div>

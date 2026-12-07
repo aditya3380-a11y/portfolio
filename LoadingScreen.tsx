@@ -63,7 +63,7 @@ export function LoadingScreen({
         </div>
         <div className="h-[3px] w-44 overflow-hidden rounded-full bg-[#e8e2df]">
           <div
-            className="h-full rounded-full bg-[#f36a3d] transition-all duration-150"
+            className="h-full rounded-full bg-[#ff8a3d] transition-all duration-150"
             style={{ width: `${progress}%` }}
           />
         </div>

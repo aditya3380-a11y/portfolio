@@ -1,17 +1,30 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SITE, type ProjectItem } from "./site";
+import { TECHNOLOGIES } from "./portfolioExperience";
 import { ChromeHeading } from "./ChromeHeading";
 import { PillButton } from "./PillButton";
+import { scrollToTarget } from "./scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface WorkSectionProps {
   onSelectProject: (project: ProjectItem) => void;
+  onSelectTechnology: (technologyId: string | null) => void;
   reducedMotion: boolean;
   isTouch: boolean;
 }
+
+type ProjectCardStyle = CSSProperties & {
+  "--project-accent": string;
+  "--project-glow": string;
+};
 
 const SMRITI_MODULES = [
   {
@@ -171,6 +184,7 @@ export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
 
 export function WorkSection({
   onSelectProject,
+  onSelectTechnology,
   reducedMotion,
   isTouch,
 }: WorkSectionProps) {
@@ -207,7 +221,16 @@ export function WorkSection({
   if (!project) return null;
 
   const selectProject = (nextIndex: number) => {
-    setActiveIndex((nextIndex + SITE.projects.length) % SITE.projects.length);
+    const nextProjectIndex =
+      (nextIndex + SITE.projects.length) % SITE.projects.length;
+    const nextProject = SITE.projects[nextProjectIndex];
+    setActiveIndex(nextProjectIndex);
+    const relatedTechnology = nextProject
+      ? TECHNOLOGIES.find((technology) =>
+          technology.projectIds.includes(nextProject.id)
+        )
+      : undefined;
+    onSelectTechnology(relatedTechnology?.id ?? null);
   };
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -262,8 +285,8 @@ export function WorkSection({
             </ChromeHeading>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#79737e]">
-            Explore each project in the carousel. Select a card or drag to move
-            through the work.
+            Explore the project orbit. Hover a node or drag to move through the
+            work; project technologies connect to the skills map.
           </p>
         </div>
 
@@ -288,13 +311,19 @@ export function WorkSection({
             <div className="project-carousel-scene" data-work-reveal>
               {SITE.projects.map((item, index) => {
                 const length = SITE.projects.length;
-                let offset = index - activeIndex;
-                if (offset > Math.floor(length / 2)) offset -= length;
-                if (offset < -Math.floor(length / 2)) offset += length;
-                const isActive = offset === 0;
-                const x = offset * (isTouch ? 108 : 112);
-                const z = isActive ? 28 : -142;
-                const rotation = offset * -42;
+                const isActive = index === activeIndex;
+                const angle = -Math.PI / 2 + (index / length) * Math.PI * 2;
+                const left = 50 + Math.cos(angle) * 32;
+                const top = 50 + Math.sin(angle) * 34;
+                const cardStyle: ProjectCardStyle = {
+                  left: `${left}%`,
+                  top: `${top}%`,
+                  transform: `translate3d(-50%, -50%, ${isActive ? 24 : 0}px) scale(${isActive ? 1.08 : 0.92})`,
+                  zIndex: isActive ? 3 : 2,
+                  opacity: isActive ? 1 : 0.82,
+                  "--project-accent": item.accentColor,
+                  "--project-glow": item.accentGlow,
+                };
 
                 return (
                   <article
@@ -305,10 +334,11 @@ export function WorkSection({
                     aria-label={`Project ${index + 1} of ${length}: ${item.title}`}
                     aria-roledescription="slide"
                     aria-current={isActive ? "true" : undefined}
-                    style={{
-                      transform: `translate3d(calc(-50% + ${x}%), -50%, ${z}px) rotateY(${rotation}deg) scale(${isActive ? 1 : 0.78})`,
-                      zIndex: isActive ? 3 : 2,
-                      opacity: isActive ? 1 : 0.46,
+                    style={cardStyle}
+                    onMouseEnter={() => {
+                      if (!isActive && !isTouch) {
+                        selectProject(index);
+                      }
                     }}
                   >
                     {!isActive && (
@@ -324,27 +354,51 @@ export function WorkSection({
                       <span>{item.subtitle}</span>
                     </div>
                     <div className="project-carousel-art">
-                      {isActive ? (
-                        <ProjectVisualPreview project={item} />
-                      ) : (
-                        <div className={`project-carousel-echo project-carousel-echo-${item.id}`}>
-                          <span>{item.index}</span>
-                          <strong>{item.title}</strong>
-                          <div aria-hidden="true">
-                            {item.tech.slice(0, 4).map((tech) => (
-                              <i key={tech}>{tech}</i>
-                            ))}
-                          </div>
+                      <div className={`project-carousel-echo project-carousel-echo-${item.id}`}>
+                        <span>{item.index}</span>
+                        <strong>{item.title}</strong>
+                        <div aria-hidden="true">
+                          {item.tech.slice(0, 4).map((tech) => (
+                            <i key={tech}>{tech}</i>
+                          ))}
                         </div>
-                      )}
+                      </div>
                     </div>
                     <div className="project-carousel-card-bottom">
                       <strong>{item.title}</strong>
                       <span>{item.status}</span>
                     </div>
+                    <div className="project-hover-id-card" aria-hidden="true">
+                      <div className="project-hover-id-heading">
+                        <span>PROJECT ID CARD</span>
+                        <span>{item.index} / 0{length}</span>
+                      </div>
+                      <div className="project-hover-id-main">
+                        <span>{item.subtitle}</span>
+                        <strong>{item.title}</strong>
+                        <p>{item.description}</p>
+                        <ul>
+                          {item.features.slice(0, 3).map((feature) => (
+                            <li key={feature}>{feature}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="project-hover-id-meta">
+                        <span>{item.role}</span>
+                        <span>{item.tech.slice(0, 4).join(" · ")}</span>
+                      </div>
+                      <div className="project-hover-barcode">
+                        <span>{item.id.toUpperCase()}</span>
+                      </div>
+                    </div>
                   </article>
                 );
               })}
+              <div className="project-orbit-core" aria-hidden="true">
+                <span>BUILD</span>
+                <strong>03</strong>
+                <small>PROJECTS</small>
+              </div>
             </div>
 
             <div className="project-carousel-controls">
@@ -381,11 +435,24 @@ export function WorkSection({
             </p>
           </div>
 
-          <article className="project-showcase-details" data-work-reveal>
+          <article
+            className="project-showcase-details"
+            data-work-reveal
+            style={
+              {
+                "--project-accent": project.accentColor,
+                "--project-glow": project.accentGlow,
+              } as React.CSSProperties
+            }
+          >
             <span className="page-kicker">{project.subtitle}</span>
             <h3 aria-live="polite">{project.title}</h3>
             <p className="project-showcase-description">{project.description}</p>
             <p className="project-showcase-role">{project.role}</p>
+
+            <div className="project-showcase-live-preview">
+              <ProjectVisualPreview project={project} />
+            </div>
 
             <div className="project-showcase-features">
               <span className="page-kicker">WHAT IT DOES</span>
@@ -396,10 +463,30 @@ export function WorkSection({
               </ul>
             </div>
 
-            <div className="project-showcase-tech">
-              {project.tech.map((tech) => (
-                <span key={tech}>{tech}</span>
-              ))}
+            <div className="project-showcase-tech" aria-label="Project technologies">
+              {project.tech.map((tech) => {
+                const technology = TECHNOLOGIES.find(
+                  (entry) => entry.name === tech
+                );
+                return (
+                  <button
+                    key={tech}
+                    type="button"
+                    onMouseEnter={() =>
+                      onSelectTechnology(technology?.id ?? null)
+                    }
+                    onFocus={() =>
+                      onSelectTechnology(technology?.id ?? null)
+                    }
+                    onClick={() => {
+                      onSelectTechnology(technology?.id ?? null);
+                      scrollToTarget("#stack");
+                    }}
+                  >
+                    {tech}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="project-showcase-actions">

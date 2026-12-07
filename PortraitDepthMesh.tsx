@@ -116,7 +116,7 @@ export function PortraitDepthMesh({
         uParallaxStrength: { value: isMobile ? 0.014 : 0.024 },
         uDepthVertexScale: { value: 0.045 },
         uOpacity: { value: 0 },
-        uRimColor: { value: new THREE.Color("#2878c6") },
+        uRimColor: { value: new THREE.Color("#b7f36a") },
       },
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,

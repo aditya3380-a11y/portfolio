@@ -25,12 +25,12 @@ interface TechnologyUniverseSectionProps {
 }
 
 const CATEGORY_COLORS = [
-  "#3187e0",
-  "#d83a91",
-  "#26bd83",
-  "#e17b27",
-  "#1db4d0",
-  "#78cf39",
+  "#b7f36a",
+  "#f4f4ed",
+  "#ff8a3d",
+  "#d8f6a8",
+  "#ffb46f",
+  "#92c94f",
 ] as const;
 
 const CATEGORY_CENTERS = [

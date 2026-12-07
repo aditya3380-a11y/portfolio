@@ -94,7 +94,7 @@ export function AboutSection({ reducedMotion }: AboutSectionProps) {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#343143] bg-[#171521] px-4 py-2.5 text-xs font-bold text-[#f3f0fb] shadow-[0_3px_0_#101018] transition hover:-translate-y-0.5 hover:border-[#4aa3ff]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#363a2e] bg-[#151812] px-4 py-2.5 text-xs font-bold text-[#f7f7f2] shadow-[0_3px_0_#101018] transition hover:-translate-y-0.5 hover:border-[#b7f36a]"
                   >
                     <span>{social.label}</span>
                     <span aria-hidden="true">↗</span>
@@ -126,18 +126,18 @@ export function AboutSection({ reducedMotion }: AboutSectionProps) {
             href={githubProfile.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="card-3d mt-5 flex flex-col gap-5 rounded-3xl border border-[#343143] bg-[#171521] p-6 shadow-[0_16px_40px_rgba(0,0,0,0.28)] transition hover:border-[#4aa3ff] sm:flex-row sm:items-center sm:justify-between sm:p-8"
+            className="card-3d mt-5 flex flex-col gap-5 rounded-3xl border border-[#363a2e] bg-[#151812] p-6 shadow-[0_16px_40px_rgba(0,0,0,0.28)] transition hover:border-[#b7f36a] sm:flex-row sm:items-center sm:justify-between sm:p-8"
           >
             <div>
               <p className="page-kicker">TAKE A LOOK AROUND</p>
-              <h3 className="mt-2 text-xl font-extrabold tracking-tight text-[#f3f0fb]">
+              <h3 className="mt-2 text-xl font-extrabold tracking-tight text-[#f7f7f2]">
                 Find me on GitHub
               </h3>
-              <p className="mt-1 text-sm text-[#b7b1c6]">
+              <p className="mt-1 text-sm text-[#c2c7ba]">
                 Explore the projects and experiments I’m working on.
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 self-start rounded-full bg-[#2878c6] px-5 py-3 text-sm font-bold text-white sm:self-auto">
+            <span className="inline-flex items-center gap-2 self-start rounded-full bg-[#b7f36a] px-5 py-3 text-sm font-bold text-white sm:self-auto">
               Visit GitHub <span aria-hidden="true">↗</span>
             </span>
           </a>

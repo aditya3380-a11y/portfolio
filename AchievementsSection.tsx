@@ -113,7 +113,7 @@ export function AchievementsSection({
                     <button
                       type="button"
                       onClick={() => handleLinkedProject(item.linkedProjectId!)}
-                      className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#1c609d] transition-colors hover:text-[#d95732]"
+                      className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#b7f36a] transition-colors hover:text-[#ff8a3d]"
                     >
                       <span>OPEN PROJECT DETAILS</span>
                       <span aria-hidden="true">→</span>

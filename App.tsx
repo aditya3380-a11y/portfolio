@@ -14,7 +14,6 @@ import { AboutSection } from "./AboutSection";
 import { AchievementsSection } from "./AchievementsSection";
 import { ContactSection } from "./ContactSection";
 import { TechnologyUniverseSection } from "./TechnologyUniverseSection";
-import { PortfolioQuerySection } from "./PortfolioQuerySection";
 import {
   CredentialsSection,
   ExploreSection,
@@ -92,9 +91,8 @@ export function App() {
           onSelectProject={setSelectedProject}
           reducedMotion={reducedMotion}
           isTouch={isTouch || isMobile}
+          onSelectTechnology={handleSelectTechnology}
         />
-
-        <PortfolioQuerySection />
 
         <TechnologyUniverseSection
           selectedTechnologyId={selectedTechnologyId}

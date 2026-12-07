@@ -180,7 +180,7 @@ function TechnologyObject({
       >
         <span
           className="technology-orbit-label"
-          style={{ color: selected ? "#92ceff" : "#f3f0fb", opacity }}
+          style={{ color: selected ? "#ff8a3d" : "#f7f7f2", opacity }}
         >
           {technology.name}
         </span>
@@ -211,7 +211,7 @@ function OrbitParticles() {
         />
       </bufferGeometry>
       <pointsMaterial
-        color="#4aa3ff"
+        color="#b7f36a"
         size={0.018}
         transparent
         opacity={0.48}
@@ -236,24 +236,24 @@ function Scene({
       <directionalLight
         position={[-3, 5, 7]}
         intensity={2.2}
-        color="#efe8ff"
+        color="#f4f4ed"
       />
       <pointLight
         position={[2, 1, 4]}
         intensity={22}
         distance={12}
-        color="#4aa3ff"
+        color="#b7f36a"
       />
       <pointLight
         position={[-4, -2, 1]}
         intensity={12}
         distance={10}
-        color="#92ceff"
+        color="#ff8a3d"
       />
       <mesh position={[0, 0, -1.6]} rotation={[0, 0, -0.18]}>
         <torusGeometry args={[3.85, 0.009, 8, 140]} />
         <meshBasicMaterial
-          color="#8068b4"
+          color="#ff8a3d"
           transparent
           opacity={0.2}
         />
@@ -261,7 +261,7 @@ function Scene({
       <mesh position={[0, 0, -1.5]} rotation={[0, 0, 0.24]}>
         <torusGeometry args={[4.25, 0.006, 8, 140]} />
         <meshBasicMaterial
-          color="#a8bc62"
+          color="#b7f36a"
           transparent
           opacity={0.16}
         />
@@ -269,8 +269,8 @@ function Scene({
       <mesh position={[0, 0, -1.3]}>
         <icosahedronGeometry args={[0.28, 1]} />
         <meshPhysicalMaterial
-          color="#4aa3ff"
-          emissive="#8a6fd0"
+          color="#b7f36a"
+          emissive="#ff8a3d"
           emissiveIntensity={0.48}
           metalness={0.72}
           roughness={0.22}

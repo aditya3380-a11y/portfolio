@@ -15,13 +15,13 @@ export function HeroLighting({ isMobile }: HeroLightingProps) {
             position={[-2.6, 0.8, 1.5]}
             intensity={4.5}
             distance={8}
-            color="#2878c6"
+            color="#b7f36a"
           />
           <pointLight
             position={[2.4, -0.3, 2.0]}
             intensity={3.6}
             distance={8}
-            color="#ff6b35"
+            color="#ff8a3d"
           />
         </>
       )}
@@ -39,7 +39,7 @@ export function HeroLighting({ isMobile }: HeroLightingProps) {
         <Lightformer
           form="rect"
           intensity={4.0}
-          color="#f36a3d"
+          color="#ff8a3d"
           scale={[4, 6, 1]}
           position={[5, 0.5, 2]}
           rotation={[0, -Math.PI / 2.4, 0]}
@@ -47,7 +47,7 @@ export function HeroLighting({ isMobile }: HeroLightingProps) {
         <Lightformer
           form="rect"
           intensity={4.2}
-          color="#2878c6"
+          color="#b7f36a"
           scale={[5, 6, 1]}
           position={[-5, 0, 1]}
           rotation={[0, Math.PI / 2.4, 0]}
@@ -55,7 +55,7 @@ export function HeroLighting({ isMobile }: HeroLightingProps) {
         <Lightformer
           form="rect"
           intensity={2.8}
-          color="#eff7ff"
+          color="#f4f4ed"
           scale={[6, 3, 1]}
           position={[0, 1.4, 6]}
           rotation={[0, Math.PI, 0]}
@@ -63,7 +63,7 @@ export function HeroLighting({ isMobile }: HeroLightingProps) {
         <Lightformer
           form="ring"
           intensity={2.4}
-          color="#ffb088"
+          color="#ffb46f"
           scale={3.5}
           position={[0, -3.5, 3]}
           rotation={[-Math.PI / 2.2, 0, 0]}

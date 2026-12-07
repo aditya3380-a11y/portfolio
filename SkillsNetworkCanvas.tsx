@@ -30,7 +30,132 @@ interface SkillsNetworkCanvasProps {
 type PositionedNode = SkillsNetworkNode & {
   position: [number, number, number];
   categoryPosition: [number, number, number];
+  labelOffset: [number, number, number];
 };
+
+interface SignalPath {
+  from: PositionedNode;
+  to: PositionedNode;
+  phase: number;
+  color: THREE.Color;
+}
+
+function SignalFlow({
+  edges,
+  positionedByKey,
+  selectedCategory,
+  activeNodeKey,
+  relatedNodeKeys,
+  reducedMotion,
+  inView,
+}: {
+  edges: SkillsNetworkEdge[];
+  positionedByKey: Map<string, PositionedNode>;
+  selectedCategory: string | null;
+  activeNodeKey: string | null;
+  relatedNodeKeys: Set<string>;
+  reducedMotion: boolean;
+  inView: boolean;
+}) {
+  const pointsRef = useRef<THREE.Points>(null);
+  const paths = useMemo(() => {
+    const signals: SignalPath[] = [];
+
+    edges.forEach((edge, index) => {
+      const from = positionedByKey.get(edge.from);
+      const to = positionedByKey.get(edge.to);
+      if (!from || !to) return;
+
+      const filtered =
+        selectedCategory !== null &&
+        from.category !== selectedCategory &&
+        to.category !== selectedCategory;
+      const related =
+        activeNodeKey === null ||
+        relatedNodeKeys.has(from.key) ||
+        relatedNodeKeys.has(to.key);
+      const intensity = filtered
+        ? 0.035
+        : activeNodeKey === null
+          ? 1.15
+          : related
+            ? 1.6
+            : 0.2;
+
+      for (let pulse = 0; pulse < 3; pulse += 1) {
+        signals.push({
+          from,
+          to,
+          phase:
+            ((index / Math.max(edges.length, 1)) + pulse / 3) % 1,
+          color: new THREE.Color(from.color).multiplyScalar(intensity),
+        });
+      }
+    });
+
+    return signals;
+  }, [
+    activeNodeKey,
+    edges,
+    positionedByKey,
+    relatedNodeKeys,
+    selectedCategory,
+  ]);
+  const positions = useMemo(
+    () => new Float32Array(paths.length * 3),
+    [paths.length]
+  );
+  const colors = useMemo(() => {
+    const values = new Float32Array(paths.length * 3);
+    paths.forEach((path, index) => path.color.toArray(values, index * 3));
+    return values;
+  }, [paths]);
+  const point = useMemo(() => new THREE.Vector3(), []);
+  const targetPoint = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame((state) => {
+    if (!inView || reducedMotion || !pointsRef.current) return;
+    const attribute = pointsRef.current.geometry.getAttribute(
+      "position"
+    ) as THREE.BufferAttribute;
+    const time = state.clock.elapsedTime;
+
+    paths.forEach((path, index) => {
+      const progress = (time * 0.34 + path.phase) % 1;
+      point
+        .set(...path.from.position)
+        .lerp(targetPoint.set(...path.to.position), progress);
+      point.y += Math.sin(progress * Math.PI * 2 + path.phase * 8) * 0.11;
+      point.z += Math.sin(progress * Math.PI) * 0.1;
+      attribute.setXYZ(index, point.x, point.y, point.z);
+    });
+
+    attribute.needsUpdate = true;
+  });
+
+  if (reducedMotion) return null;
+
+  return (
+    <points ref={pointsRef} visible={inView} renderOrder={2}>
+      <bufferGeometry>
+        <bufferAttribute
+          attach="attributes-position"
+          args={[positions, 3]}
+        />
+        <bufferAttribute attach="attributes-color" args={[colors, 3]} />
+      </bufferGeometry>
+      <pointsMaterial
+        size={0.12}
+        sizeAttenuation
+        vertexColors
+        transparent
+        opacity={0.94}
+        depthWrite={false}
+        blending={THREE.AdditiveBlending}
+      />
+    </points>
+  );
+}
 
 function NetworkScene({
   nodes,
@@ -75,15 +200,21 @@ function NetworkScene({
         0,
       ];
       const position: [number, number, number] = [
-        center[0] + tangent[0] * lane * 0.62,
-        center[1] + tangent[1] * lane * 0.62,
-        center[2] + tangent[2] * lane * 0.62,
+        center[0] + tangent[0] * lane * 0.86,
+        center[1] + tangent[1] * lane * 0.86,
+        center[2] + tangent[2] * lane * 0.86,
       ];
+      const labelStagger = groupIndex % 2 === 0 ? 1 : -1;
+      const labelOffset: [number, number, number] =
+        Math.abs(tangent[1]) > 0.72
+          ? [0.18 + labelStagger * 0.16, 0.1, 0.05]
+          : [0.18, 0.1 + labelStagger * 0.5, 0.05];
 
       nodesByKey.set(node.key, {
         ...node,
         position,
         categoryPosition: center,
+        labelOffset,
       });
     });
 
@@ -108,11 +239,12 @@ function NetworkScene({
 
   return (
     <>
-      <color attach="background" args={["#12151a"]} />
+      <color attach="background" args={["#111219"]} />
       <ambientLight intensity={1.05} />
       <directionalLight position={[-3, 5, 6]} intensity={1.65} color="#dcecff" />
-      <pointLight position={[0, 1, 4]} intensity={18} distance={13} color="#4aa3ff" />
-      <pointLight position={[-4, -2, -1]} intensity={9} distance={11} color="#3187e0" />
+      <pointLight position={[0, 1, 4]} intensity={18} distance={13} color="#b7f36a" />
+      <pointLight position={[-4, -2, -1]} intensity={9} distance={11} color="#ff8a3d" />
+      <pointLight position={[4, -1, 2]} intensity={7} distance={12} color="#ff8a3d" />
 
       <group ref={graphRef}>
         {edges.map((edge) => {
@@ -131,7 +263,7 @@ function NetworkScene({
             <Line
               key={`${edge.from}-${edge.to}`}
               points={[from.position, to.position]}
-              color={related ? "#4a96df" : "#64717f"}
+              color={related ? from.color : "#64717f"}
               transparent
               opacity={
                 filtered
@@ -146,6 +278,16 @@ function NetworkScene({
             />
           );
         })}
+
+        <SignalFlow
+          edges={edges}
+          positionedByKey={positionedByKey}
+          selectedCategory={selectedCategory}
+          activeNodeKey={activeNodeKey}
+          relatedNodeKeys={relatedNodeKeys}
+          reducedMotion={reducedMotion}
+          inView={inView}
+        />
 
         {positionedNodes.map((node) => {
           const active = activeNodeKey === node.key;
@@ -184,7 +326,7 @@ function NetworkScene({
               </mesh>
               <Html
                 center
-                position={[0.2, 0.1, 0]}
+                position={node.labelOffset}
                 transform
                 distanceFactor={8}
                 sprite
@@ -215,8 +357,13 @@ function NetworkScene({
                 key={category}
                 center
                 position={[
-                  node.categoryPosition[0],
-                  node.categoryPosition[1] + 0.58,
+                  node.categoryPosition[0] * 1.2,
+                  node.categoryPosition[1] * 1.2 +
+                    (node.categoryPosition[1] > 0
+                      ? 0.6
+                      : node.categoryPosition[1] < 0
+                        ? -0.6
+                        : 0),
                   node.categoryPosition[2],
                 ]}
                 transform
@@ -260,7 +407,7 @@ export default function SkillsNetworkCanvas(props: SkillsNetworkCanvasProps) {
     camera={{ position: [0, 0, 10.8], fov: 40 }}
       frameloop={props.inView && !props.reducedMotion ? "always" : "demand"}
       gl={{ alpha: false, antialias: true, powerPreference: "low-power" }}
-      onCreated={({ gl }) => gl.setClearColor("#12151a", 1)}
+      onCreated={({ gl }) => gl.setClearColor("#111219", 1)}
     >
       <NetworkScene {...props} />
     </Canvas>

@@ -174,6 +174,8 @@ export function ContactSection({
                         </svg>
                       ) : social.label === "LinkedIn" ? (
                         <span className="contact-linkedin-mark">in</span>
+                      ) : social.label === "LeetCode" ? (
+                        <span className="contact-leetcode-mark">LC</span>
                       ) : (
                         <svg viewBox="0 0 24 24">
                           <path

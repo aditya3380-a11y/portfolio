@@ -19,7 +19,7 @@ export function WarriorIllustration() {
         </linearGradient>
         <linearGradient id={armorGradientId} x1="42" y1="80" x2="91" y2="134">
           <stop stopColor="#39314d" />
-          <stop offset="1" stopColor="#171521" />
+          <stop offset="1" stopColor="#151812" />
         </linearGradient>
       </defs>
       <ellipse cx="64" cy="135" rx="40" ry="6" fill="#b69cff" fillOpacity=".18" />
@@ -47,7 +47,7 @@ export function WarriorIllustration() {
       <path
         d="M43 40c0-18 9-29 21-29s21 11 21 29v15H43V40Z"
         fill={`url(#${helmetGradientId})`}
-        stroke="#efe8ff"
+        stroke="#f4f4ed"
         strokeWidth="3"
       />
       <path d="M40 43h48v10H40z" fill="#d7f27c" />
