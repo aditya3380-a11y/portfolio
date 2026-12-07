@@ -10,8 +10,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           motion: ["gsap", "lenis"],
-          three: ["three"],
-          "react-three": ["@react-three/fiber", "@react-three/drei"],
         }
       }
     }
