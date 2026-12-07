@@ -1,9 +1,19 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChromeHeading } from "./ChromeHeading";
 import { TECHNOLOGIES, type ProjectId } from "./portfolioExperience";
 import { SITE } from "./site";
+import { useWebGLSupport } from "./useWebGLSupport";
+
+const SkillsNetworkCanvas = lazy(() => import("./SkillsNetworkCanvas"));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,6 +74,9 @@ export function TechnologyUniverseSection({
   const [selectedSkillKey, setSelectedSkillKey] = useState<string | null>(null);
   const [hoveredSkillKey, setHoveredSkillKey] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [hasEntered, setHasEntered] = useState(false);
+  const [networkInView, setNetworkInView] = useState(false);
+  const webGLSupported = useWebGLSupport();
 
   const skills = useMemo(
     () =>
@@ -80,7 +93,9 @@ export function TechnologyUniverseSection({
             key: `${categoryIndex}-${name}`,
             name,
             category: group.category,
-            color: CATEGORY_COLORS[categoryIndex % CATEGORY_COLORS.length],
+            color:
+              CATEGORY_COLORS[categoryIndex % CATEGORY_COLORS.length] ??
+              CATEGORY_COLORS[0],
             x: center.x + Math.cos(angle) * center.rx,
             y: center.y + Math.sin(angle) * center.ry,
             technology: knownTechnology,
@@ -179,6 +194,23 @@ export function TechnologyUniverseSection({
     return () => context.revert();
   }, [reducedMotion]);
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const inView = entry?.isIntersecting ?? false;
+        setNetworkInView(inView);
+        if (inView) setHasEntered(true);
+      },
+      { rootMargin: "160px 0px" }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   const handleSelectSkill = (skill: (typeof skills)[number]) => {
     const isSelected =
       selectedSkillKey === skill.key ||
@@ -232,6 +264,32 @@ export function TechnologyUniverseSection({
           </div>
 
           <div className="skills-network-scroll">
+            {webGLSupported && hasEntered ? (
+              <div className="skills-network-canvas">
+                <Suspense
+                  fallback={
+                    <div className="skills-network-loading" role="status">
+                      Connecting the skills map…
+                    </div>
+                  }
+                >
+                  <SkillsNetworkCanvas
+                    nodes={skills}
+                    edges={edges}
+                    selectedCategory={selectedCategory}
+                    activeNodeKey={activeSkill?.key ?? null}
+                    relatedNodeKeys={relatedSkillKeys}
+                    reducedMotion={reducedMotion}
+                    inView={networkInView}
+                    onHoverNode={(nodeKey) => setHoveredSkillKey(nodeKey)}
+                    onSelectNode={(nodeKey) => {
+                      const skill = skillsByKey.get(nodeKey);
+                      if (skill) handleSelectSkill(skill);
+                    }}
+                  />
+                </Suspense>
+              </div>
+            ) : (
             <svg
               className="skills-network"
               viewBox="0 0 1000 600"
@@ -332,9 +390,36 @@ export function TechnologyUniverseSection({
               );
             })}
             </svg>
+            )}
           </div>
+          <details className="skills-node-index">
+            <summary>Open the accessible skills index</summary>
+            <div>
+              {SITE.techStack.map((group) => (
+                <section key={group.category} aria-label={group.category}>
+                  <h3>{group.category}</h3>
+                  <div>
+                    {skills
+                      .filter((skill) => skill.category === group.category)
+                      .map((skill) => (
+                        <button
+                          key={skill.key}
+                          type="button"
+                          aria-pressed={selectedSkillKey === skill.key}
+                          onFocus={() => setHoveredSkillKey(skill.key)}
+                          onBlur={() => setHoveredSkillKey(null)}
+                          onClick={() => handleSelectSkill(skill)}
+                        >
+                          {skill.name}
+                        </button>
+                      ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          </details>
           <span className="skills-network-hint">
-            HOVER OR SELECT A NODE TO TRACE ITS CONNECTIONS
+            DRAG TO ORBIT · HOVER OR SELECT A NODE TO TRACE CONNECTIONS
           </span>
         </div>
 

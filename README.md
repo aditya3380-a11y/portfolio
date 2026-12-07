@@ -56,9 +56,15 @@ The About section uses the portrait provided for this project at
 - Education, project experience, community, interests, and summary sections
   use information already present in the portfolio; unconfirmed employment
   and personal hobbies are not invented.
+- The read-only portfolio query console operates only on in-memory profile
+  data. The project gallery reuses the illustrative previews from the work
+  section, and the explore, credentials, and FAQ sections use verified profile
+  information.
 - Contact and footer show the visitor's local clock, a clearly labeled
   browser-local visit count, and a QR code for the current portfolio URL. The
   count is not shared or presented as a site-wide statistic.
+- The contact form opens the visitor's configured email app with a prepared
+  message; it does not transmit form data to a backend or third-party service.
 
 
 ## Deployment

@@ -14,6 +14,13 @@ import { AboutSection } from "./AboutSection";
 import { AchievementsSection } from "./AchievementsSection";
 import { ContactSection } from "./ContactSection";
 import { TechnologyUniverseSection } from "./TechnologyUniverseSection";
+import { PortfolioQuerySection } from "./PortfolioQuerySection";
+import {
+  CredentialsSection,
+  ExploreSection,
+  FrequentlyAskedSection,
+  ProjectGallerySection,
+} from "./PortfolioChapters";
 import {
   CommunitySection,
   ExperienceSection,
@@ -87,6 +94,8 @@ export function App() {
           isTouch={isTouch || isMobile}
         />
 
+        <PortfolioQuerySection />
+
         <TechnologyUniverseSection
           selectedTechnologyId={selectedTechnologyId}
           reducedMotion={reducedMotion}
@@ -96,6 +105,8 @@ export function App() {
 
         <ExperienceSection onOpenProject={handleOpenProjectById} />
 
+        <CredentialsSection />
+
         <AchievementsSection
           reducedMotion={reducedMotion}
           onOpenProjectById={handleOpenProjectById}
@@ -103,9 +114,15 @@ export function App() {
 
         <CommunitySection />
 
+        <ProjectGallerySection onOpenProject={handleOpenProjectById} />
+
         <InterestsSection />
 
         <SummarySection />
+
+        <ExploreSection />
+
+        <FrequentlyAskedSection />
 
         <ContactSection
           reducedMotion={reducedMotion}

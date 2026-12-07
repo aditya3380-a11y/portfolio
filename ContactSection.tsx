@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RESUME_URL, SITE } from "./site";
@@ -19,6 +19,7 @@ export function ContactSection({
   const [copyStatus, setCopyStatus] = useState<"idle" | "success" | "error">(
     "idle"
   );
+  const [formStatus, setFormStatus] = useState("");
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -68,6 +69,26 @@ export function ContactSection({
       setCopyStatus(copied ? "success" : "error");
     }
     window.setTimeout(() => setCopyStatus("idle"), 2600);
+  };
+
+  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") ?? "").trim();
+    const sender = String(formData.get("email") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+
+    if (!name || !sender || !message) {
+      setFormStatus("Please complete each field before sending.");
+      return;
+    }
+
+    const subject = encodeURIComponent(`Portfolio message from ${name}`);
+    const body = encodeURIComponent(
+      `${message}\n\nFrom: ${name}\nEmail: ${sender}`
+    );
+    setFormStatus("Opening your email app with the message ready to send.");
+    window.location.href = `mailto:${SITE.contact.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -190,6 +211,48 @@ export function ContactSection({
         <div data-contact-card className="contact-presence-card mt-6">
           <VisitorExperiencePanel />
         </div>
+
+        <form
+          data-contact-card
+          className="contact-form-card mt-6"
+          onSubmit={handleContactSubmit}
+        >
+          <div>
+            <span className="contact-card-index">03 / WRITE A MESSAGE</span>
+            <h3>Have something in mind?</h3>
+            <p>
+              Fill this in and your email app will open with the message
+              addressed to me. Nothing is sent to a third-party form service.
+            </p>
+          </div>
+          <div className="contact-form-fields">
+            <label>
+              <span>Your name</span>
+              <input name="name" autoComplete="name" required />
+            </label>
+            <label>
+              <span>Your email</span>
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+              />
+            </label>
+            <label className="contact-form-message">
+              <span>Message</span>
+              <textarea name="message" rows={4} required />
+            </label>
+            <div className="contact-form-submit">
+              <button type="submit">
+                PREPARE EMAIL <span aria-hidden="true">↗</span>
+              </button>
+              <p className="contact-copy-status" role="status" aria-live="polite">
+                {formStatus}
+              </p>
+            </div>
+          </div>
+        </form>
       </div>
     </section>
   );

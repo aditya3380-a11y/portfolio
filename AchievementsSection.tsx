@@ -77,49 +77,51 @@ export function AchievementsSection({
         </div>
 
         <ol className="achievement-grid mt-10">
-          {SITE.achievements.map((item) => (
-            <li
-              key={item.id}
-              data-achievement-item
-              data-achievement-type={item.badge}
-              className="achievement-item"
-            >
-              <div className="achievement-card card-3d glass-card rounded-2xl p-5 transition-colors duration-300 hover:border-[#e6b29f] sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span
-                      className={`rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] ${
-                        BADGE_STYLES[item.badge]
-                      }`}
-                    >
-                      {item.badge}
+          {SITE.achievements
+            .filter((item) => item.id !== "gcp-badges")
+            .map((item) => (
+              <li
+                key={item.id}
+                data-achievement-item
+                data-achievement-type={item.badge}
+                className="achievement-item"
+              >
+                <div className="achievement-card card-3d glass-card rounded-2xl p-5 transition-colors duration-300 hover:border-[#e6b29f] sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span
+                        className={`rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] ${
+                          BADGE_STYLES[item.badge]
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                      <h3 className="text-lg font-extrabold tracking-tight text-[#302835] sm:text-xl">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#79737e]">
+                      {item.meta}
                     </span>
-                    <h3 className="text-lg font-extrabold tracking-tight text-[#302835] sm:text-xl">
-                      {item.title}
-                    </h3>
                   </div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#79737e]">
-                    {item.meta}
-                  </span>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#625c67]">
+                    {item.summary}
+                  </p>
+
+                  {item.linkedProjectId && (
+                    <button
+                      type="button"
+                      onClick={() => handleLinkedProject(item.linkedProjectId!)}
+                      className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#1c609d] transition-colors hover:text-[#d95732]"
+                    >
+                      <span>OPEN PROJECT DETAILS</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  )}
                 </div>
-
-                <p className="mt-2.5 text-sm leading-relaxed text-[#625c67]">
-                  {item.summary}
-                </p>
-
-                {item.linkedProjectId && (
-                  <button
-                    type="button"
-                    onClick={() => handleLinkedProject(item.linkedProjectId!)}
-                    className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#1c609d] transition-colors hover:text-[#d95732]"
-                  >
-                    <span>OPEN PROJECT DETAILS</span>
-                    <span aria-hidden="true">→</span>
-                  </button>
-                )}
-              </div>
-            </li>
-          ))}
+              </li>
+            ))}
         </ol>
       </div>
     </section>

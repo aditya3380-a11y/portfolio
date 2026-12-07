@@ -163,7 +163,7 @@ function OmniCalcPreview() {
   );
 }
 
-function ProjectVisualPreview({ project }: { project: ProjectItem }) {
+export function ProjectVisualPreview({ project }: { project: ProjectItem }) {
   if (project.id === "smriti-saarthi") return <SmritiPreview />;
   if (project.id === "dataprobe") return <DataProbePreview />;
   return <OmniCalcPreview />;

@@ -56,7 +56,7 @@ export const SITE = {
     { label: "EXPERIENCE", href: "#experience", id: "experience" },
     { label: "AWARDS", href: "#awards", id: "awards" },
     { label: "PEOPLE", href: "#people", id: "people" },
-    { label: "HOBBIES", href: "#hobbies", id: "hobbies" },
+    { label: "INTERESTS", href: "#interests", id: "interests" },
     { label: "SUMMARY", href: "#summary", id: "summary" },
     { label: "CONTACT", href: "#contact", id: "contact" },
   ] as const,

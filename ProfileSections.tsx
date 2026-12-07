@@ -170,14 +170,14 @@ export function InterestsSection() {
 
   return (
     <section
-      id="hobbies"
-      aria-labelledby="hobbies-heading"
+      id="interests"
+      aria-labelledby="interests-heading"
       className="profile-chapter-section"
     >
       <div className="profile-chapter-inner profile-interests-layout">
         <div>
           <p className="page-kicker">INTERESTS &amp; CURIOSITY</p>
-          <h2 id="hobbies-heading">Always curious about what’s next.</h2>
+          <h2 id="interests-heading">Always curious about what’s next.</h2>
           <p className="profile-chapter-intro">
             The profile details available to me focus on technology and
             building. Personal, non-technical hobbies have not been shared, so
